@@ -117,7 +117,7 @@ function near(x,y,pad=3){const L=[];for(const s of stacks){const d=Math.hypot(sx
 const pts=new Map;let moved=0,pinch=0;
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY]);if(pts.size===1)moved=0;pinch=0;tip()});
 cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);
- if(!p){const s=near(e.offsetX,e.offsetY)[0];cv.classList.toggle('hit',!!s);if(s!==hov||s)tip(s);hov=s;return}
+ if(!p){const s=near(e.offsetX,e.offsetY)[0];cv.classList.toggle('over',!!s);if(s!==hov||s)tip(s);hov=s;return}
  const dx=e.offsetX-p[0],dy=e.offsetY-p[1];
  if(pts.size===1){moved+=Math.hypot(dx,dy);if(moved>5){cv.classList.add('drag');v.x+=dx;v.y+=dy;clamp();draw();place()}p[0]=e.offsetX;p[1]=e.offsetY}
  else{p[0]=e.offsetX;p[1]=e.offsetY;moved=99;const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;if(pinch){v.x+=mx-pinch[1];v.y+=my-pinch[2];zoom(d/pinch[0],mx,my)}pinch=[d,mx,my]}});
