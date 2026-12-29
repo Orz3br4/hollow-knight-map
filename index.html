@@ -1,59 +1,72 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>空洞騎士互動地圖</title>
-<meta name="description" content="《空洞騎士》繁體中文互動地圖：所有蒐集要素、角色、頭目、敵人、長椅與隱藏牆的位置，可搜尋、篩選並記錄進度。">
+<title>Hollow Knight Interactive Map</title>
+<meta name="description" content="Interactive Hollow Knight map in 11 languages: collectibles, characters, bosses, enemies, benches and hidden walls, with search, filters and progress tracking.">
 <meta name="theme-color" content="#080a0f">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<aside id="panel" aria-label="搜尋與篩選">
+<aside id="panel" data-a="open">
   <header>
-    <h1>空洞騎士互動地圖</h1>
-    <button id="close" class="icon" aria-label="收合面板">✕</button>
+    <h1 data-t="title">Hollow Knight Interactive Map</h1>
+    <button id="close" class="icon" data-a="close">✕</button>
   </header>
   <div class="search">
-    <input id="q" type="search" placeholder="搜尋物品、角色、敵人或地區" autocomplete="off" aria-label="搜尋">
+    <input id="q" type="search" autocomplete="off" data-a="search">
   </div>
   <div id="results" hidden></div>
   <div id="filters">
-    <section id="progress" aria-label="蒐集進度">
-      <div class="row"><span>蒐集進度</span><b id="ptext">0 / 0</b></div>
+    <section id="progress" data-a="progress">
+      <div class="row"><span data-t="progress"></span><b id="ptext">0 / 0</b></div>
       <div class="bar"><i id="pbar"></i></div>
     </section>
-    <div class="row tools">
-      <label for="zone">地區</label>
-      <select id="zone"><option value="">全部地區</option></select>
+    <div class="fields">
+      <label for="lang" data-t="language"></label><select id="lang"></select>
+      <label for="zone" data-t="region"></label><select id="zone"></select>
     </div>
-    <div class="presets" role="group" aria-label="快速切換">
-      <button data-p="collect">蒐集</button><button data-p="people">找人</button><button data-p="fight">頭目與敵人</button><button data-p="explore">探索</button><button data-p="all">全部</button><button data-p="none">清空</button>
+    <div class="presets" role="group" data-a="presets">
+      <button data-p="collect" data-t="p_collect"></button>
+      <button data-p="people" data-t="p_people"></button>
+      <button data-p="fight" data-t="p_fight"></button>
+      <button data-p="explore" data-t="p_explore"></button>
+      <button data-p="all" data-t="p_all"></button>
+      <button data-p="none" data-t="p_none"></button>
     </div>
     <div id="cats"></div>
     <section class="opts">
-      <label><input type="checkbox" id="hideFound"> 隱藏已完成的圖標</label>
-      <label><input type="checkbox" id="showNames" checked> 放大時顯示名稱</label>
-      <label><input type="checkbox" id="showTerrain" checked> 顯示實際地形與隱藏房間</label>
-      <div class="row btns"><button id="exp">匯出進度</button><button id="imp">匯入進度</button><button id="reset">清除進度</button></div>
+      <label><input type="checkbox" id="hideFound"> <span data-t="hideFound"></span></label>
+      <label><input type="checkbox" id="showNames" checked> <span data-t="showNames"></span></label>
+      <label><input type="checkbox" id="showTerrain" checked> <span data-t="showTerrain"></span></label>
+      <div class="row btns">
+        <button id="exp" data-t="export"></button>
+        <button id="imp" data-t="import"></button>
+        <button id="reset" data-t="reset"></button>
+      </div>
       <input type="file" id="file" accept="application/json,.json" hidden>
     </section>
     <footer>
-      <p>標記位置由遊戲 1.5 版檔案計算而來，名稱採用遊戲內建繁體中文。進度只存在這個瀏覽器。</p>
-      <p>非官方粉絲作品，與 Team Cherry 無關。《Hollow Knight》的地圖圖像與名稱版權屬 Team Cherry 所有。</p>
+      <p data-t="foot1"></p>
+      <p data-t="foot2"></p>
     </footer>
   </div>
 </aside>
 <main id="stage">
-  <canvas id="map" tabindex="0" role="application" aria-label="空洞騎士地圖，拖曳移動，滾輪縮放"></canvas>
-  <button id="open" class="fab" aria-label="開啟搜尋與篩選"><svg viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 4 11.6l4.7 4.7 1.4-1.4-4.7-4.7A6.5 6.5 0 0 0 10.5 4Zm0 2a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9Z"/></svg>搜尋與篩選</button>
-  <div class="zoom"><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button><button id="zfit" aria-label="顯示全圖">⤢</button></div>
+  <canvas id="map" tabindex="0" role="application" data-a="mapLabel"></canvas>
+  <button id="open" class="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4 11.6l4.7 4.7 1.4-1.4-4.7-4.7A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg><span data-t="open"></span></button>
+  <div class="zoom">
+    <button id="zin" data-a="zoomIn">＋</button>
+    <button id="zout" data-a="zoomOut">－</button>
+    <button id="zfit" data-a="fit">⤢</button>
+  </div>
   <div id="tip" hidden></div>
   <article id="pop" hidden></article>
-  <div id="load">正在載入地圖…</div>
+  <div id="load">Loading map…</div>
 </main>
 <div id="toast" role="status" hidden></div>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

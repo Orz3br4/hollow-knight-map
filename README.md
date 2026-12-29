@@ -1,29 +1,46 @@
-# 空洞騎士互動地圖
+# Hollow Knight Interactive Map
 
-《空洞騎士》（Hollow Knight）的繁體中文互動地圖，可以找物品、找人、找頭目，並記錄自己的蒐集進度。
+An interactive map for finding items, characters and bosses in Hollow Knight, and for tracking your own collection progress.
 
-## 功能
+**Live map:** https://orz3br4.github.io/hollow-knight-map/
 
-- 搜尋中文或英文名稱，點選結果直接跳到位置
-- 依分類與地區篩選
-- 勾選「已完成」記錄進度，可匯出與匯入
-- 放大後顯示房間的實際地形，包括遊戲地圖沒有畫出來的隱藏房間
-- 每個圖標都有自己的連結可以分享
+## Features
 
-## 資料來源
+- Search by name in the selected language or in English, then jump straight to the marker
+- Filter by category and area
+- Mark items as completed, with progress export and import
+- Zoom in to see the real room geometry, including hidden rooms the in-game map does not draw
+- Share a link to any marker
 
-- 圖標座標與地形由遊戲 1.5 版的場景檔計算而來，名稱取自遊戲內建的繁體中文。
-- 說明文字為自行撰寫。商店價格取自遊戲資料。
-- `data/markers.json` 是所有圖標，`data/terrain.json` 是房間地形。座標單位為地圖座標，左上角為原點。
+## Languages
 
-## 在本機執行
+The map supports every language the game does: English, French, German, Spanish, Italian, Brazilian Portuguese, Russian, Japanese, Korean, Simplified Chinese and Traditional Chinese.
+
+It follows the browser language on the first visit. Use the language menu to change it, or add `?lang=` to the address, for example `?lang=ja`.
+
+Item, character and area names use the game's official translations wherever one exists. The interface, the location notes and a few descriptive names (such as "Breakable wall") were translated for this project. Corrections are welcome.
+
+## Data
+
+- Marker positions and room geometry were calculated from the scene files of game version 1.5.
+- Shop prices come from the game data. Location notes were written for this project and have not all been checked in game.
+
+| File | Contents |
+| --- | --- |
+| `data/markers.json` | Markers, with name, note and area stored as indexes into the language files |
+| `data/terrain.json` | Room geometry |
+| `data/i18n/<language>.json` | Interface text, names, notes and areas for one language |
+
+Coordinates are map units with the origin at the top left.
+
+## Run locally
 
 ```
 python -m http.server 8000
 ```
 
-再開啟 http://localhost:8000
+Then open http://localhost:8000
 
-## 版權
+## Copyright
 
-非官方粉絲作品，與 Team Cherry 無關，也不作商業用途。《Hollow Knight》的名稱、地圖圖像與其他遊戲素材版權屬 Team Cherry 所有。
+This is an unofficial, non-commercial fan project and is not affiliated with Team Cherry. The Hollow Knight name, map art, official translations and other game assets belong to Team Cherry.
